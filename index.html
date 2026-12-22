@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>untitled - Paint</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='%23fff' stroke='%23000' d='M1.5 3.5h13v10h-13z'/><path fill='%23f00' d='M3 5h3v3H3z'/><path fill='%2300f' d='M7 5h3v3H7z'/><path fill='%23fc0' d='M5 9h3v3H5z'/></svg>">
+<script>
+/* ============================================================
+   MY DRAWING LINKS - edit this list.
+   name  : shown in the window title
+   url   : the site
+   note  : shown in the status bar
+   embed : false if the site refuses to be shown inside another page
+   icon  : optional, address of another icon; "" draws a letter tile
+   wide  : true if the site needs a big window (opens maximized)
+   shelf : true puts it below the line (collections and reading)
+   ============================================================ */
+const LINKS = [
+  { name: "AutoDraw", url: "https://www.autodraw.com/", note: "Turns your doodles into clean drawings" },
+  { name: "asciiblaster", url: "https://asdf.us/asciiblaster/", note: "Paint with text characters", wide: true },
+  { name: "Draw.Chat", url: "https://draw.chat/", note: "Shared online whiteboard" },
+  { name: "Drawpile", url: "https://drawpile.net/", note: "Draw together with other people", icon: "https://drawpile.net/media/s/favicon/64x64.3930283b7876.png" },
+  { name: "Oekaki.ai", url: "https://oekaki.ai/", note: "Collaborative drawing board", embed: false },
+  { name: "Kleki", url: "https://kleki.com/about/", note: "Natural brushes and layers", embed: false },
+  { name: "KRESKA.art", url: "https://kreska.art/app/", note: "Drawing and painting app", embed: false, why: "KRESKA.art only shows an empty grid inside other pages. It opens normally in its own window." },
+  { name: "Rough Paper", url: "https://www.roughpaper.online/", note: "Minimal freehand sketch paper" },
+  { name: "emoji.ink", url: "https://emoji.ink/", note: "Paint with emoji", embed: false, icon: "", why: "emoji.ink is asking visitors for a password at the moment, so it can't be previewed here." },
+  { name: "Fluid Paint", url: "https://david.li/paint/", note: "Fluid paint simulation", icon: "" },
+  { name: "fugpaint", url: "https://www.benfry.com/fugpaint/", note: "A misbehaving painting program by Ben Fry" },
+  { name: "Harmony", url: "https://mrdoob.github.io/harmony/", note: "Procedural drawing tool", icon: "" },
+  { name: "Harmony: Ribbon", url: "https://mrdoob.github.io/harmony/#ribbon", note: "Harmony with the ribbon brush", icon: "", letter: "R" },
+  { name: "Jackson Pollock", url: "https://jacksonpollock.org/", note: "Drip painting by Miltos Manetas", icon: "" },
+  { name: "Magic Sketchpad", url: "https://magic-sketchpad.glitch.me/", note: "Sketch together with a machine", icon: "" },
+  { name: "MOSS Sprite", url: "https://play.moss.town/edit", note: "Pixel toy with programmable brushes", icon: "https://play.moss.town/img/moss-icon.png" },
+  { name: "Sketch Machine", url: "https://sketchmachine.net/", note: "Animation tool by Casey Reas" },
+  { name: "Inspiral Web", url: "https://inspiral-web.nathanfriend.com/", note: "Draw spirals with gears", icon: "https://inspiral-web.nathanfriend.com/favicon.ico" },
+  { name: "Flow", url: "https://flow.constraint.systems/", note: "Push the pixels of an image around" },
+  { name: "Photopea", url: "https://www.photopea.com/", note: "Full photo editor" },
+  { name: "Fatal to the Flesh", url: "https://www.fataltotheflesh.com/", note: "FATAL TO THE FLESH .COM", icon: "" },
+  { name: "Cinni's Oekaki", url: "https://oekaki.cinni.net/", note: "Oekaki drawing board" },
+  { name: "Pixel Art Maker", url: "https://pixelartmaker.com/", note: "Simple pixel grid" },
+  { name: "JS Paint", url: "https://jspaint.app/", note: "Classic MS Paint in the browser" },
+  { name: "JS KidPix", url: "https://kidpix.app/", note: "KidPix for the web" },
+  { name: "Texter", url: "https://tholman.com/texter/", note: "Draw with words" },
+  { name: "mod.lab", url: "https://mod-lab.org/", note: "Open-source graphic design tools", icon: "https://mod-lab.org/favicon.svg", wide: true },
+  { name: "Paint Tool SAI brushes", url: "https://www.tumblr.com/renkura/62000238210/paint-tool-sai-110-mondos-brushes", note: "Brushes and textures, on Tumblr", embed: false, shelf: true },
+  { name: "Digital Painting", url: "https://www.are.na/travess-smalley/digital-painting", note: "Are.na channel by Travess Smalley", shelf: true },
+  { name: "Pixel Logic", url: "https://michafrar.gumroad.com/l/pixel-logic", note: "A guide to pixel art (book)", shelf: true },
+  { name: "Pen plotter tools", url: "https://drawingbots.net/knowledge/tools", note: "Pen plotter software list", shelf: true },
+  { name: "Cool Tools", url: "https://itch.io/c/235488/cool-tools", note: "itch.io collection by alienmelon", embed: false, shelf: true },
+  { name: "Weird Drawing Software", url: "https://github.com/REAS/sketchmachine/wiki/Weird-Drawing-Software", note: "List on the Sketch Machine wiki", embed: false, shelf: true }
+];
+</script>
+<style>
+:root{
+  --face:#c0c0c0; --light:#fff; --mid:#dfdfdf; --shade:#808080; --dark:#000;
+  --title:linear-gradient(90deg,#000080,#1084d0);
+  --title-off:linear-gradient(90deg,#808080,#b5b5b5);
+  --out:inset -1px -1px var(--dark),inset 1px 1px var(--light),inset -2px -2px var(--shade),inset 2px 2px var(--mid);
+  --in:inset -1px -1px var(--light),inset 1px 1px var(--shade),inset -2px -2px var(--mid),inset 2px 2px var(--dark);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden}
+body{font:12px "MS Sans Serif","Microsoft Sans Serif",Tahoma,Geneva,sans-serif;color:#000;background:var(--face);user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;border:0;border-radius:0;background:var(--face);padding:0;cursor:default}
+:focus-visible{outline:1px dotted #000;outline-offset:-4px}
+
+#app{height:100dvh;display:grid;grid-template:auto auto minmax(0,1fr) auto auto/auto minmax(0,1fr);padding:3px;box-shadow:var(--out)}
+.bar{display:flex;align-items:center;gap:4px;height:22px;padding:0 3px;background:var(--title);color:#fff;font-weight:700}
+#app>.bar,#menu,#palette,#status{grid-column:1/-1}
+.bar b{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.bar img,.bar .letter{width:16px;height:16px;flex:none}
+.cap{width:18px;height:16px;display:grid;place-items:center;background:var(--face);box-shadow:var(--out);color:#000;flex:none}
+button.cap:active{box-shadow:var(--in)}
+.cap svg{width:10px;height:10px;fill:none;stroke:#000;stroke-width:1.5;display:block}
+
+#menu{display:flex;padding:2px 0}
+.menu{position:relative}
+.menu>button{padding:4px 8px}
+.menu>button[aria-expanded=true]{background:#000080;color:#fff}
+.drop{position:absolute;top:100%;left:0;z-index:100000;min-width:180px;max-height:70vh;overflow:auto;padding:3px;background:var(--face);box-shadow:var(--out)}
+.drop[hidden]{display:none}
+.drop button{display:block;width:100%;text-align:left;padding:5px 20px;white-space:nowrap}
+.drop button:hover,.drop button:focus-visible{background:#000080;color:#fff;outline:0}
+
+#side{display:flex;flex-direction:column;gap:6px;padding:4px;--cols:2;width:calc(var(--cols)*32px + 8px);min-height:0}
+@media(max-height:800px){#side{--cols:3}}
+@media(max-height:620px){#side{--cols:4}#mode{grid-template-columns:1fr 1fr}}
+#box{overflow-y:auto;min-height:64px;scrollbar-width:thin}
+.grid{display:grid;grid-template-columns:repeat(var(--cols),32px);grid-auto-rows:32px}
+#shelf{margin-top:5px;padding-top:5px;border-top:1px solid var(--shade);box-shadow:inset 0 1px var(--light)}
+#shelf:empty{display:none}
+.tool{display:grid;place-items:center;box-shadow:var(--out)}
+.tool.open{box-shadow:var(--in);background:repeating-conic-gradient(#fff 0 25%,#c0c0c0 0 50%) 0 0/2px 2px}
+.tool:active{box-shadow:var(--in)}
+.tool img{width:18px;height:18px;pointer-events:none}
+.letter{display:grid;place-items:center;width:18px;height:18px;background:#000080;color:#fff;font-weight:700;font-size:11px}
+#mode{flex:none;box-shadow:var(--in);padding:4px;display:grid;gap:2px}
+#mode button{padding:4px 2px 5px;display:grid;justify-items:center;gap:3px;font-size:11px;line-height:1.1}
+#mode button[aria-pressed=true]{background:#000080;color:#fff}
+#mode svg{width:28px;height:20px;display:block}
+
+#work{position:relative;overflow:hidden;background:var(--shade);box-shadow:var(--in);min-height:0;isolation:isolate}
+#board{position:absolute;left:2px;top:2px;background:#fff;touch-action:none;cursor:crosshair}
+.edge{position:absolute;inset:0;box-shadow:var(--in);pointer-events:none;z-index:99999}
+
+.win{position:absolute;display:flex;flex-direction:column;padding:3px;background:var(--face);box-shadow:var(--out);min-width:200px;min-height:140px}
+.win .bar{background:var(--title-off);touch-action:none}
+.win.active .bar{background:var(--title)}
+.pane{position:relative;flex:1;margin-top:3px;box-shadow:var(--in);padding:2px;min-height:0;background:#fff}
+.pane iframe{position:relative;width:100%;height:100%;border:0;display:block}
+.win:not(.active) iframe,.dragging iframe{pointer-events:none}
+.wait{position:absolute;inset:0;display:grid;place-items:center}
+.msg{height:100%;overflow:auto;background:var(--face);display:grid;place-content:center;justify-items:center;gap:14px;padding:16px;text-align:center;line-height:1.5}
+.msg img,.msg .letter{width:32px;height:32px}
+.msg p{margin:0;max-width:300px}
+.foot{display:flex;align-items:center;gap:8px;padding:4px 18px 1px 0}
+.foot span{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.btn{padding:5px 12px;box-shadow:var(--out);white-space:nowrap}
+.btn:active{box-shadow:var(--in)}
+.grip{position:absolute;right:3px;bottom:3px;width:16px;height:16px;cursor:nwse-resize;touch-action:none;background:repeating-linear-gradient(135deg,transparent 0 3px,var(--light) 3px 4px,var(--shade) 4px 5px);clip-path:polygon(100% 0,100% 100%,0 100%)}
+.win.max .grip{display:none}
+
+#palette{display:flex;gap:4px;padding:6px 4px}
+#current{position:relative;width:32px;height:32px;flex:none;box-shadow:var(--in);background:var(--mid)}
+#current i{position:absolute;width:14px;height:14px;box-shadow:var(--out);border:2px solid var(--face)}
+#fg{left:5px;top:5px;z-index:1}#bg{left:13px;top:13px}
+#colors{flex:1;min-width:0;display:grid;grid-template-rows:16px 16px;grid-auto-flow:column;grid-auto-columns:16px;overflow-x:auto;scrollbar-width:none}
+#colors button{box-shadow:var(--in)}
+#status{display:flex;gap:2px}
+#status span{padding:3px 6px;height:21px;box-shadow:inset 1px 1px var(--shade),inset -1px -1px var(--light);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#hint{flex:1;min-width:0}#pos{width:90px;flex:none}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="bar">
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="#fff" stroke="#000" d="M1.5 3.5h13v10h-13z"/><path fill="red" d="M3 5h3v3H3z"/><path fill="#00f" d="M7 5h3v3H7z"/><path fill="#fc0" d="M5 9h3v3H5z"/></svg>
+    <b>untitled - Paint</b>
+    <span class="cap" aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M1 8.5h6"/></svg></span>
+    <span class="cap" aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M1 1.5h8v7H1zM1 2.5h8"/></svg></span>
+    <span class="cap" aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7"/></svg></span>
+  </div>
+  <nav id="menu" aria-label="Menu"></nav>
+  <div id="side">
+    <div id="box"><div id="tools" class="grid" role="toolbar" aria-label="Drawing links"></div><div id="shelf" class="grid" role="toolbar" aria-label="Collections and reading"></div></div>
+    <div id="mode" role="group" aria-label="Where links open">
+      <button data-mode="board" aria-pressed="true"><svg viewBox="0 0 28 20" aria-hidden="true"><path fill="#fff" stroke="#000" d="M.5.5h27v19H.5z"/><path fill="#c0c0c0" stroke="#000" d="M7.5 5.5h13v9h-13z"/><path fill="#1084d0" d="M8 6h12v2H8z"/></svg>On board</button>
+      <button data-mode="side" aria-pressed="false"><svg viewBox="0 0 28 20" aria-hidden="true"><path fill="#fff" stroke="#000" d="M.5.5h13v19H.5z"/><path fill="#c0c0c0" stroke="#000" d="M15.5.5h12v19h-12z"/><path fill="#1084d0" d="M16 1h11v3H16z"/></svg>Side window</button>
+    </div>
+  </div>
+  <main id="work"><canvas id="board" aria-label="Drawing board"></canvas><div class="edge"></div></main>
+  <div id="palette"><div id="current" aria-hidden="true"><i id="fg"></i><i id="bg"></i></div><div id="colors" role="group" aria-label="Colors"></div></div>
+  <div id="status"><span id="hint" role="status"></span><span id="pos"></span></div>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+const work = $("#work"), board = $("#board"), hint = $("#hint");
+const READY = "Pick a link from the toolbox, or draw on the board.";
+const say = t => hint.textContent = t || READY;
+say();
+
+/* ---------- icons ---------- */
+const TILE = ["#000080", "#800000", "#008080", "#800080", "#006000"];
+function icon(link) {
+  const tile = () => {
+    const n = el("span", { className: "letter", textContent: link.letter || link.name[0].toUpperCase() });
+    n.style.background = TILE[LINKS.indexOf(link) % TILE.length];
+    return n;
+  };
+  if (link.icon === "") return tile();
+  const img = el("img", { alt: "", src: link.icon || "https://www.google.com/s2/favicons?sz=64&domain=" + new URL(link.url).hostname });
+  img.onerror = () => img.replaceWith(tile());
+  return img;
+}
+const glyph = d => `<svg viewBox="0 0 10 10" aria-hidden="true"><path d="${d}"/></svg>`;
+
+/* ---------- opening links ---------- */
+let mode = "board", z = 1, count = 0;
+const wins = new Map(), toolBtn = new Map();
+
+function openSide(link) {
+  const w = Math.min(screen.availWidth, Math.max(link.wide ? 1100 : 420, Math.round(screen.availWidth / 2))), left = (screen.availLeft || 0) + screen.availWidth - w;
+  const p = window.open(link.url, "_blank", `popup,width=${w},height=${screen.availHeight},left=${left},top=${screen.availTop || 0}`);
+  if (p) { p.opener = null; say(link.name + " opened in a side window."); }
+  else say("The browser blocked the side window. Allow pop-ups for this page and try again.");
+}
+function activate(win) {
+  for (const w of wins.values()) w.classList.toggle("active", w === win);
+  if (win) win.style.zIndex = ++z;
+}
+function place(win, i) {
+  const W = work.clientWidth, H = work.clientHeight, off = 16 + (i % 6) * 26;
+  const w = Math.min(860, W - 24, Math.max(280, W * .72)), h = Math.min(620, H - 24, Math.max(220, H * .76));
+  win.classList.remove("max");
+  Object.assign(win.style, { width: w + "px", height: h + "px", left: Math.max(6, Math.min(off, W - w - 6)) + "px", top: Math.max(6, Math.min(off, H - h - 6)) + "px" });
+}
+function close(link) {
+  wins.get(link)?.remove(); wins.delete(link); toolBtn.get(link).classList.remove("open");
+  activate([...wins.values()].sort((a, b) => b.style.zIndex - a.style.zIndex)[0]);
+  if (!wins.size) count = 0;
+}
+function openBoard(link) {
+  if (wins.has(link)) return activate(wins.get(link));
+  const cap = (label, d, fn) => { const b = el("button", { className: "cap", title: label, innerHTML: glyph(d), onclick: fn }); b.setAttribute("aria-label", label); return b; };
+  const bar = el("div", { className: "bar" }, icon(link), el("b", { textContent: link.name }));
+  const pane = el("div", { className: "pane" });
+  const foot = el("div", { className: "foot" }, el("span", { textContent: new URL(link.url).hostname }));
+  const sideBtn = () => el("button", { className: "btn", textContent: "Open in side window", onclick: () => openSide(link) });
+  const win = el("section", { className: "win" }, bar, pane, foot);
+  win.setAttribute("aria-label", link.name);
+  const toggleMax = () => {
+    if (win.classList.toggle("max")) { win.dataset.old = win.style.cssText; Object.assign(win.style, { left: 0, top: 0, width: "100%", height: "100%" }); }
+    else { win.style.cssText = win.dataset.old; activate(win); }
+  };
+  bar.append(cap("Maximize or restore", "M1 1.5h8v7H1zM1 2.5h8", toggleMax), cap("Close", "M1.5 1.5l7 7M8.5 1.5l-7 7", () => close(link)));
+  bar.ondblclick = e => { if (!e.target.closest("button")) toggleMax(); };
+
+  if (link.embed === false) {
+    pane.append(el("div", { className: "msg" }, icon(link), el("p", { textContent: link.why || link.name + " doesn't allow previews inside other pages. It opens normally in its own window." }), sideBtn()));
+  } else {
+    const wait = el("div", { className: "wait", textContent: "Loading " + link.name + "..." });
+    const frame = el("iframe", { title: link.name, onload: () => wait.remove() });
+    // The site can run and save files, but cannot navigate this page away.
+    frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads allow-modals allow-pointer-lock");
+    frame.allow = "clipboard-read; clipboard-write; fullscreen";
+    frame.src = link.url;
+    pane.append(wait, frame);
+    foot.append(sideBtn());
+  }
+  const grip = el("div", { className: "grip" });
+  win.append(grip);
+  win.addEventListener("pointerdown", () => activate(win));
+  drag(bar, win, (s, dx, dy) => {
+    win.style.left = Math.max(60 - s.w, Math.min(s.x + dx, work.clientWidth - 60)) + "px";
+    win.style.top = Math.max(0, Math.min(s.y + dy, work.clientHeight - 26)) + "px";
+  });
+  drag(grip, win, (s, dx, dy) => { win.style.width = Math.max(200, s.w + dx) + "px"; win.style.height = Math.max(140, s.h + dy) + "px"; });
+  place(win, count++);
+  work.append(win); wins.set(link, win); toolBtn.get(link).classList.add("open"); activate(win);
+  if (link.wide) toggleMax();
+}
+function drag(handle, win, move) {
+  handle.addEventListener("pointerdown", e => {
+    if (e.button || e.target.closest("button") || win.classList.contains("max")) return;
+    const s = { x: win.offsetLeft, y: win.offsetTop, w: win.offsetWidth, h: win.offsetHeight };
+    handle.setPointerCapture(e.pointerId); work.classList.add("dragging");
+    const on = m => move(s, m.clientX - e.clientX, m.clientY - e.clientY);
+    handle.addEventListener("pointermove", on);
+    handle.addEventListener("lostpointercapture", () => { handle.removeEventListener("pointermove", on); work.classList.remove("dragging"); }, { once: true });
+  });
+}
+
+/* ---------- toolbox ---------- */
+for (const link of LINKS) {
+  const b = el("button", { className: "tool", title: link.name, onclick: () => mode === "side" ? openSide(link) : openBoard(link) }, icon(link));
+  b.setAttribute("aria-label", link.name);
+  b.onpointerenter = b.onfocus = () => say(link.name + (link.note ? " - " + link.note : ""));
+  b.onpointerleave = b.onblur = () => say();
+  toolBtn.set(link, b); $(link.shelf ? "#shelf" : "#tools").append(b);
+}
+for (const b of document.querySelectorAll("#mode button")) b.onclick = () => {
+  mode = b.dataset.mode;
+  document.querySelectorAll("#mode button").forEach(x => x.setAttribute("aria-pressed", x === b));
+};
+
+/* ---------- drawing board ---------- */
+const ctx = board.getContext("2d");
+function fit() {
+  const w = Math.max(board.width, work.clientWidth - 4), h = Math.max(board.height, work.clientHeight - 4);
+  if (board.dataset.on && w === board.width && h === board.height) return;
+  const old = board.dataset.on && ctx.getImageData(0, 0, board.width, board.height);
+  board.width = w; board.height = h; board.dataset.on = 1;
+  ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h);
+  if (old) ctx.putImageData(old, 0, 0);
+}
+board.width = board.height = 1;
+new ResizeObserver(fit).observe(work); fit();
+let fg = "#000000", bg = "#ffffff", last = null, ink;
+const showColors = () => { $("#fg").style.background = fg; $("#bg").style.background = bg; };
+showColors();
+const stroke = (a, b) => { ctx.strokeStyle = ink; ctx.lineWidth = 2; ctx.lineCap = ctx.lineJoin = "round"; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); };
+board.onpointerdown = e => {
+  if (e.button === 1) return;
+  board.setPointerCapture(e.pointerId); activate(null);
+  ink = e.button === 2 ? bg : fg; last = [e.offsetX, e.offsetY]; stroke(last, last);
+};
+board.onpointermove = e => {
+  $("#pos").textContent = Math.round(e.offsetX) + "," + Math.round(e.offsetY);
+  if (last) { const p = [e.offsetX, e.offsetY]; stroke(last, p); last = p; }
+};
+board.onlostpointercapture = () => last = null;
+board.onpointerleave = () => $("#pos").textContent = "";
+board.oncontextmenu = e => e.preventDefault();
+
+const COLORS = "000000 ffffff 808080 c0c0c0 800000 ff0000 808000 ffff00 008000 00ff00 008080 00ffff 000080 0000ff 800080 ff00ff 808040 ffff80 004040 00ff80 0080ff 80ffff 004080 8080ff 4000ff ff0080 804000 ff8040".split(" ");
+for (const c of COLORS) {
+  const b = el("button", { title: "#" + c, onclick: () => { fg = "#" + c; showColors(); }, oncontextmenu: e => { e.preventDefault(); bg = "#" + c; showColors(); } });
+  b.style.background = "#" + c; b.setAttribute("aria-label", "Color #" + c); $("#colors").append(b);
+}
+
+/* ---------- menus ---------- */
+const MENUS = {
+  File: [
+    ["New drawing", () => { ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, board.width, board.height); }],
+    ["Save drawing as PNG", () => board.toBlob(b => { const a = el("a", { href: URL.createObjectURL(b), download: "untitled.png" }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); })]
+  ],
+  Window: [
+    ["Cascade", () => [...wins.values()].forEach((w, i) => { place(w, i); activate(w); })],
+    ["Close all", () => [...wins.keys()].forEach(close)]
+  ],
+  Links: LINKS.map(l => [l.name + " (side window)", () => openSide(l)])
+};
+const shut = () => document.querySelectorAll(".menu").forEach(m => { m.children[1].hidden = true; m.children[0].setAttribute("aria-expanded", false); });
+for (const [name, items] of Object.entries(MENUS)) {
+  const drop = el("div", { className: "drop", hidden: true }, ...items.map(([t, fn]) => el("button", { textContent: t, onclick: () => { shut(); fn(); } })));
+  const top = el("button", { textContent: name });
+  const show = () => { shut(); drop.hidden = false; top.setAttribute("aria-expanded", true); };
+  top.setAttribute("aria-expanded", false);
+  top.onclick = () => drop.hidden ? show() : shut();
+  top.onpointerenter = () => { if (document.querySelector(".drop:not([hidden])") && drop.hidden) show(); };
+  $("#menu").append(el("div", { className: "menu" }, top, drop));
+}
+addEventListener("pointerdown", e => { if (!e.target.closest(".menu")) shut(); });
+addEventListener("blur", shut);
+addEventListener("keydown", e => { if (e.key === "Escape") shut(); });
+</script>
+</body>
+</html>
