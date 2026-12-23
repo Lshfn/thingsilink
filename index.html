@@ -14,18 +14,14 @@
    embed : false if the site refuses to be shown inside another page
    icon  : optional, address of another icon; "" draws a letter tile
    wide  : true if the site needs a big window (opens maximized)
-   shelf : true puts it below the line (collections and reading)
+   shelf : true puts it in the Links section, which always opens another window
    ============================================================ */
 const LINKS = [
   { name: "AutoDraw", url: "https://www.autodraw.com/", note: "Turns your doodles into clean drawings" },
   { name: "asciiblaster", url: "https://asdf.us/asciiblaster/", note: "Paint with text characters", wide: true },
   { name: "Draw.Chat", url: "https://draw.chat/", note: "Shared online whiteboard" },
   { name: "Drawpile", url: "https://drawpile.net/", note: "Draw together with other people", icon: "https://drawpile.net/media/s/favicon/64x64.3930283b7876.png" },
-  { name: "Oekaki.ai", url: "https://oekaki.ai/", note: "Collaborative drawing board", embed: false },
-  { name: "Kleki", url: "https://kleki.com/about/", note: "Natural brushes and layers", embed: false },
-  { name: "KRESKA.art", url: "https://kreska.art/app/", note: "Drawing and painting app", embed: false, why: "KRESKA.art only shows an empty grid inside other pages. It opens normally in its own window." },
   { name: "Rough Paper", url: "https://www.roughpaper.online/", note: "Minimal freehand sketch paper" },
-  { name: "emoji.ink", url: "https://emoji.ink/", note: "Paint with emoji", embed: false, icon: "", why: "emoji.ink is asking visitors for a password at the moment, so it can't be previewed here." },
   { name: "Fluid Paint", url: "https://david.li/paint/", note: "Fluid paint simulation", icon: "" },
   { name: "fugpaint", url: "https://www.benfry.com/fugpaint/", note: "A misbehaving painting program by Ben Fry" },
   { name: "Harmony", url: "https://mrdoob.github.io/harmony/", note: "Procedural drawing tool", icon: "" },
@@ -36,20 +32,53 @@ const LINKS = [
   { name: "Sketch Machine", url: "https://sketchmachine.net/", note: "Animation tool by Casey Reas" },
   { name: "Inspiral Web", url: "https://inspiral-web.nathanfriend.com/", note: "Draw spirals with gears", icon: "https://inspiral-web.nathanfriend.com/favicon.ico" },
   { name: "Flow", url: "https://flow.constraint.systems/", note: "Push the pixels of an image around" },
-  { name: "Photopea", url: "https://www.photopea.com/", note: "Full photo editor" },
   { name: "Fatal to the Flesh", url: "https://www.fataltotheflesh.com/", note: "FATAL TO THE FLESH .COM", icon: "" },
   { name: "Cinni's Oekaki", url: "https://oekaki.cinni.net/", note: "Oekaki drawing board" },
   { name: "Pixel Art Maker", url: "https://pixelartmaker.com/", note: "Simple pixel grid" },
   { name: "JS Paint", url: "https://jspaint.app/", note: "Classic MS Paint in the browser" },
   { name: "JS KidPix", url: "https://kidpix.app/", note: "KidPix for the web" },
   { name: "Texter", url: "https://tholman.com/texter/", note: "Draw with words" },
-  { name: "mod.lab", url: "https://mod-lab.org/", note: "Open-source graphic design tools", icon: "https://mod-lab.org/favicon.svg", wide: true },
-  { name: "Paint Tool SAI brushes", url: "https://www.tumblr.com/renkura/62000238210/paint-tool-sai-110-mondos-brushes", note: "Brushes and textures, on Tumblr", embed: false, shelf: true },
-  { name: "Digital Painting", url: "https://www.are.na/travess-smalley/digital-painting", note: "Are.na channel by Travess Smalley", shelf: true },
-  { name: "Pixel Logic", url: "https://michafrar.gumroad.com/l/pixel-logic", note: "A guide to pixel art (book)", shelf: true },
+  { name: "kool-brushez", url: "https://kool-brushez.vercel.app/", note: "A canvas and a grid of expressive brushes", icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='13' fill='%234c74ee'/%3E%3C/svg%3E" },
+  { name: "Avocado Ibuprofen", url: "https://nightphilosophy.github.io/avocado/", note: "Avocado Ibuprofen Paint", icon: "", letter: "🥑" },
+  { name: "ASCII Automata", url: "https://hlnet.neocities.org/ascii-automata/", note: "Text characters that come alive", icon: "" },
+  { name: "turtle.audio", url: "https://turtle.audio/", note: "Music sequencer inspired by turtle graphics" },
+  { name: "PETSCII Editor", url: "https://petscii.krissz.hu/", note: "Make Commodore 64 screens" },
+  { name: "Pixilart", url: "https://www.pixilart.com/draw", note: "Pixel art editor" },
+  { name: "Ruleset Painting", url: "https://ericrannestad.com/ruleset-painting-tool/", note: "Ruleset Painting Tool by Eric Rannestad", wide: true },
+  { name: "GIFPaint", url: "https://gifpaint.com/", note: "Like MS Paint, for GIFs" },
+  { name: "SuperPaint", url: "https://archive.org/details/SuperPaintMacintosh", note: "The Macintosh classic, at the Internet Archive" },
+  { name: "Painting Software", url: "https://www.travesssmalley.com/Painting_Software/", note: "By Travess Smalley", icon: "https://www.travesssmalley.com/favicon.ico" },
+  { name: "Globs", url: "https://www.globs.design/", note: "Globs Designer" },
+  { name: "Sketchpad", url: "https://sketch.io/sketchpad/", note: "Drawing application for all ages" },
+  { name: "SVG-edit", url: "https://www.catscarlet.com/site/svg-edit-2.8.1/svg-editor_old.html", note: "Vector editor" },
+  { name: "DrawIsland", url: "https://drawisland.com/", note: "Free drawing tool" },
+  { name: "Sketch Paint", url: "https://www.onemotion.com/sketch-paint/", note: "OneMotion's paint tool" },
+  { name: "superinternet.space", url: "https://superinternet.space/", note: "superinternet.space" },
+  { name: "Icicle Bubbles", url: "https://edankwan.com/experiments/icicle-bubbles/", note: "Experiment by Edan Kwan" },
+  { name: "make8bitart", url: "https://make8bitart.com/", note: "Pixel art toy" },
+  { name: "ASCIIFlow", url: "https://asciiflow.com/#/", note: "Diagrams drawn in text" },
+  { name: "Icon Drawing", url: "https://www.somacon.com/p44.php", note: "Favicon drawing program" },
+  { name: "Rgb", url: "https://rgb.constraint.systems/", note: "Pixel-paint using keyboard controls", icon: "https://rgb.constraint.systems/favicon.png" },
+  { name: "Etch", url: "https://etch.constraint.systems/", note: "By Constraint Systems", icon: "" },
+  { name: "Nested", url: "https://orteil.dashnet.org/nested", note: "By Orteil" },
+  { name: "Oekaki.ai", url: "https://oekaki.ai/", note: "Collaborative drawing board", shelf: true },
+  { name: "Kleki", url: "https://kleki.com/about/", note: "Natural brushes and layers", shelf: true },
+  { name: "KRESKA.art", url: "https://kreska.art/app/", note: "Drawing and painting app", shelf: true },
+  { name: "emoji.ink", url: "https://emoji.ink/", note: "Paint with emoji (asks for a password at the moment)", icon: "", shelf: true },
+  { name: "mod.lab", url: "https://mod-lab.org/", note: "Open-source graphic design tools", icon: "https://mod-lab.org/favicon.svg", wide: true, shelf: true },
+  { name: "Cool Tools", url: "https://itch.io/c/235488/cool-tools", note: "itch.io collection by alienmelon", shelf: true },
+  { name: "Weird Drawing Software", url: "https://github.com/REAS/sketchmachine/wiki/Weird-Drawing-Software", note: "List on the Sketch Machine wiki", shelf: true },
+  { name: "Paint Tool SAI brushes", url: "https://www.tumblr.com/renkura/62000238210/paint-tool-sai-110-mondos-brushes", note: "Brushes and textures, on Tumblr", shelf: true },
   { name: "Pen plotter tools", url: "https://drawingbots.net/knowledge/tools", note: "Pen plotter software list", shelf: true },
-  { name: "Cool Tools", url: "https://itch.io/c/235488/cool-tools", note: "itch.io collection by alienmelon", embed: false, shelf: true },
-  { name: "Weird Drawing Software", url: "https://github.com/REAS/sketchmachine/wiki/Weird-Drawing-Software", note: "List on the Sketch Machine wiki", embed: false, shelf: true }
+  { name: "Moebius", url: "https://blocktronics.github.io/moebius/", note: "ANSI art editor to download", icon: "https://blocktronics.github.io/moebius/favicon.png", shelf: true },
+  { name: "MoebiusXBIN", url: "https://blog.glyphdrawing.club/moebiusxbin-ascii-and-text-mode-art-editor-with-custom-font-support/", note: "ASCII and text-mode editor with custom fonts", shelf: true },
+  { name: "Playscii", url: "https://jplebreton.com/playscii/", note: "Open-source ASCII art and game creation", shelf: true },
+  { name: "NAW", url: "https://nesrocks.itch.io/naw", note: "Nostalgic Assets Workshop, NES graphics editor", shelf: true, icon: "https://img.itch.zone/aW1nLzEzODMxMDYxLnBuZw==/32x32%23/w5r3ey.png" },
+  { name: "CrossPaint", url: "https://cuttercross.itch.io/crosspaint", note: "An art studio for the NES and Famicom", shelf: true, icon: "https://img.itch.zone/aW1nLzkyMzMyOTgucG5n/32x32%23/n7llQ3.png" },
+  { name: "Tux Paint", url: "https://tuxpaint.org/", note: "Free art software for kids of all ages", shelf: true },
+  { name: "Flame Painter", url: "https://www.escapemotions.com/experiments/flame/", note: "Paint with procedural flames", shelf: true },
+  { name: "Vector Halftone", url: "https://halftone.xoihazard.com/", note: "Halftone pattern maker, PNG and SVG", icon: "", letter: "V", shelf: true },
+  { name: "Brittle Paint", url: "https://ded.increpare.com/~locus/brittle_paint/", note: "By increpare", icon: "", shelf: true }
 ];
 </script>
 <style>
@@ -84,13 +113,13 @@ button.cap:active{box-shadow:var(--in)}
 .drop button{display:block;width:100%;text-align:left;padding:5px 20px;white-space:nowrap}
 .drop button:hover,.drop button:focus-visible{background:#000080;color:#fff;outline:0}
 
-#side{display:flex;flex-direction:column;gap:6px;padding:4px;--cols:2;width:calc(var(--cols)*32px + 8px);min-height:0}
-@media(max-height:800px){#side{--cols:3}}
-@media(max-height:620px){#side{--cols:4}#mode{grid-template-columns:1fr 1fr}}
-#box{overflow-y:auto;min-height:64px;scrollbar-width:thin}
+#side{display:flex;flex-direction:column;gap:6px;padding:4px;--cols:3;width:calc(var(--cols)*32px + 8px);min-height:0}
+@media(min-width:601px) and (max-height:960px){#side{--cols:4}#mode{grid-template-columns:1fr 1fr}}
+@media(min-width:601px) and (max-height:740px){#side{--cols:5}}
+@media(max-width:600px){#side{--cols:2}}
+#box{overflow-y:auto;min-height:64px;scrollbar-width:none}
 .grid{display:grid;grid-template-columns:repeat(var(--cols),32px);grid-auto-rows:32px}
-#shelf{margin-top:5px;padding-top:5px;border-top:1px solid var(--shade);box-shadow:inset 0 1px var(--light)}
-#shelf:empty{display:none}
+#box h2{margin:6px 0 0;padding:5px 2px 4px;font-size:12px;font-weight:400;border-top:1px solid var(--shade);box-shadow:inset 0 1px var(--light)}
 .tool{display:grid;place-items:center;box-shadow:var(--out)}
 .tool.open{box-shadow:var(--in);background:repeating-conic-gradient(#fff 0 25%,#c0c0c0 0 50%) 0 0/2px 2px}
 .tool:active{box-shadow:var(--in)}
@@ -144,7 +173,7 @@ button.cap:active{box-shadow:var(--in)}
   </div>
   <nav id="menu" aria-label="Menu"></nav>
   <div id="side">
-    <div id="box"><div id="tools" class="grid" role="toolbar" aria-label="Drawing links"></div><div id="shelf" class="grid" role="toolbar" aria-label="Collections and reading"></div></div>
+    <div id="box"><div id="tools" class="grid" role="toolbar" aria-label="Drawing links"></div><h2>Links</h2><div id="shelf" class="grid" role="toolbar" aria-label="Links, open in another window"></div></div>
     <div id="mode" role="group" aria-label="Where links open">
       <button data-mode="board" aria-pressed="true"><svg viewBox="0 0 28 20" aria-hidden="true"><path fill="#fff" stroke="#000" d="M.5.5h27v19H.5z"/><path fill="#c0c0c0" stroke="#000" d="M7.5 5.5h13v9h-13z"/><path fill="#1084d0" d="M8 6h12v2H8z"/></svg>On board</button>
       <button data-mode="side" aria-pressed="false"><svg viewBox="0 0 28 20" aria-hidden="true"><path fill="#fff" stroke="#000" d="M.5.5h13v19H.5z"/><path fill="#c0c0c0" stroke="#000" d="M15.5.5h12v19h-12z"/><path fill="#1084d0" d="M16 1h11v3H16z"/></svg>Side window</button>
@@ -255,9 +284,9 @@ function drag(handle, win, move) {
 
 /* ---------- toolbox ---------- */
 for (const link of LINKS) {
-  const b = el("button", { className: "tool", title: link.name, onclick: () => mode === "side" ? openSide(link) : openBoard(link) }, icon(link));
+  const b = el("button", { className: "tool", title: link.name, onclick: () => link.shelf || mode === "side" ? openSide(link) : openBoard(link) }, icon(link));
   b.setAttribute("aria-label", link.name);
-  b.onpointerenter = b.onfocus = () => say(link.name + (link.note ? " - " + link.note : ""));
+  b.onpointerenter = b.onfocus = () => say(link.name + (link.note ? " - " + link.note : "") + (link.shelf ? " (opens in another window)" : ""));
   b.onpointerleave = b.onblur = () => say();
   toolBtn.set(link, b); $(link.shelf ? "#shelf" : "#tools").append(b);
 }
