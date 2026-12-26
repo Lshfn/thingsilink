@@ -17,7 +17,7 @@
    cat   : which category it sits in (see CATEGORIES for the order);
            everything in "Links" always opens another window
    ============================================================ */
-const CATEGORIES = ["Paint & sketch", "Pixel drawing", "ASCII & text", "Animated", "Odd brushes", "Shapes & vectors", "Multiuser", "Weird little tools", "Links"];
+const CATEGORIES = ["Paint & sketch", "Pixel drawing", "ASCII & text", "Animated", "Odd brushes", "Shapes & vectors", "Multiuser", "Weird little tools", "Games & worlds", "Links"];
 const LINKS = [
   { name: "JS Paint", url: "https://jspaint.app/", note: "Classic MS Paint in the browser", cat: "Paint & sketch" },
   { name: "JS KidPix", url: "https://kidpix.app/", note: "KidPix for the web", cat: "Paint & sketch" },
@@ -92,7 +92,20 @@ const LINKS = [
   { name: "Flame Painter", url: "https://www.escapemotions.com/experiments/flame/", note: "Paint with procedural flames", cat: "Links" },
   { name: "Vector Halftone", url: "https://halftone.xoihazard.com/", note: "Halftone pattern maker, PNG and SVG", icon: "", letter: "V", cat: "Shapes & vectors" },
   { name: "Brittle Paint", url: "https://ded.increpare.com/~locus/brittle_paint/", note: "By increpare", icon: "", cat: "Weird little tools" },
-  { name: "ASCII Art Paint", url: "https://kirill-live.itch.io/ascii-art-paint", note: "ASCII graphics editor by Kirill Live", icon: "https://img.itch.zone/aW1nLzg1NDk0MjIuanBn/32x32%23/UWdURE.jpg", cat: "Links" }
+  { name: "ASCII Art Paint", url: "https://kirill-live.itch.io/ascii-art-paint", note: "ASCII graphics editor by Kirill Live", icon: "https://img.itch.zone/aW1nLzg1NDk0MjIuanBn/32x32%23/UWdURE.jpg", cat: "Links" },
+  { name: "Gururi Paint", url: "https://tools.neco-sara.com/tools/gururi-paint/", note: "Draw all around you in 360°", icon: "", letter: "G", cat: "Odd brushes" },
+  { name: "Exquisite Tool A", url: "https://kool.tools/exquisite/exquisite-tool-a", note: "Paint with brushes and palettes you edit", icon: "", letter: "X", cat: "Odd brushes" },
+  { name: "Vertex Meadow", url: "https://www.vertexmeadow.xyz/", note: "Paint 2D images and walk through them in 3D", icon: "", letter: "V", cat: "Games & worlds" },
+  { name: "ViperCard", url: "https://www.vipercard.net/0.3/", note: "ViperCard 0.3", cat: "Games & worlds" },
+  { name: "plingpling", url: "https://www.plingpling.org/", note: "Draw your own pinball table", cat: "Games & worlds" },
+  { name: "MacTint", url: "https://etienne.design/tools/mactint/", note: "16-color bitmap drawing where every gesture plays a note", icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23050505'/%3E%3Cg fill='%2366ff5d'%3E%3Crect x='8' y='8' width='16' height='16'/%3E%3Crect x='40' y='8' width='16' height='16'/%3E%3Crect x='8' y='40' width='16' height='16'/%3E%3Crect x='40' y='40' width='16' height='16'/%3E%3C/g%3E%3C/svg%3E", cat: "Links" },
+  { name: "Synchromy", url: "https://etienne.design/tools/synchromy/", note: "Drawing is playing: every stroke flows, dries and sounds", icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2339ff14'/%3E%3Cpath d='M0 3h16v2H0zM0 7h16v2H0zM0 11h16v2H0z'/%3E%3C/svg%3E", cat: "Links" },
+  { name: "Flickgame", url: "https://www.flickgame.org/", note: "Draw and share simple games", icon: "https://www.flickgame.org/favicon.png", cat: "Links" },
+  { name: "Dungeon Decorator", url: "https://lorenschmidt.itch.io/dungeon-decorator", note: "Web-based game making tool by Loren Schmidt", icon: "https://img.itch.zone/aW1hZ2UvNDM2ODMvMjM2NzYzLmdpZg==/32x32%23/PgrN4R.gif", cat: "Links" },
+  { name: "Shake Art DELUXE", url: "https://studionokoi.itch.io/shake-art-deluxe", note: "Shaky drawings, saved as GIFs", icon: "https://img.itch.zone/aW1nLzc5NTE3MzkuZ2lm/32x32%23/456Ket.gif", cat: "Links" },
+  { name: "StarScapes", url: "https://deep-fold.itch.io/starscapes", note: "Generate painty-looking landscapes", icon: "https://img.itch.zone/aW1nLzQ3OTE4MzIucG5n/32x32%23/mZ258L.png", cat: "Links" },
+  { name: "voidsprite", url: "https://cntrpl.itch.io/voidsprite", note: "Free pixel art editor", icon: "https://img.itch.zone/aW1nLzIzOTUwOTgwLnBuZw==/32x32%23/bqtiBp.png", cat: "Links" },
+  { name: "Blippp", url: "https://gamesforcrows.itch.io/blippp", note: "Chase shapes, make pictures", icon: "https://img.itch.zone/aW1nLzY0MDUyNDMuZ2lm/32x32%23/JmoN1U.gif", cat: "Links" }
 ];
 </script>
 <style>
@@ -129,6 +142,7 @@ button.cap:active{box-shadow:var(--in)}
 
 #side{display:flex;flex-direction:column;gap:6px;padding:4px;--cols:6;--size:26px;width:calc(var(--cols)*var(--size) + 8px);min-height:0}
 #mode{grid-template-columns:1fr 1fr}
+@media(min-width:601px) and (max-height:880px){#side{--cols:8}}
 @media(max-width:600px){#side{--cols:3;--size:30px}#mode{grid-template-columns:1fr}}
 #box{overflow-y:auto;min-height:64px;scrollbar-width:none}
 .grid{display:grid;grid-template-columns:repeat(var(--cols),var(--size));grid-auto-rows:var(--size)}
