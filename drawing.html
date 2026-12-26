@@ -190,6 +190,9 @@ button.cap:active{box-shadow:var(--in)}
 .about-body{display:flex;align-items:center;gap:16px;padding:20px 14px 14px}
 .about-body img{width:56px;height:56px;flex:none}
 .about-body p{margin:0;line-height:1.5;user-select:text;-webkit-user-select:text}
+.about-body p+p{margin-top:8px}
+.about-body a{color:#0000ff}
+.about-body a:focus-visible{outline-offset:1px}
 #about>.btn{display:block;min-width:76px;margin:0 auto 12px}
 
 #palette{display:flex;gap:4px;padding:6px 4px}
@@ -226,7 +229,7 @@ button.cap:active{box-shadow:var(--in)}
 </div>
 <dialog id="about" aria-labelledby="about-title">
   <div class="bar"><img src="favicon.png?v=2" alt=""><b id="about-title">About</b><button class="cap" aria-label="Close" data-close><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7"/></svg></button></div>
-  <div class="about-body"><img src="favicon.png?v=2" alt=""><p>All my favourite drawing tools (mostly browser-based) are collected here.</p></div>
+  <div class="about-body"><img src="favicon.png?v=2" alt=""><div><p>All my favourite drawing tools (mostly browser-based) are collected here.</p><p>These are <a href="https://lshfn.github.io/navigation/" target="_blank" rel="noopener">Daria Ivans</a>'s favourites.</p></div></div>
   <button class="btn" data-close autofocus>OK</button>
 </dialog>
 <script>
