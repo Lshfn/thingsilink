@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>untitled - Paint</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='%23fff' stroke='%23000' d='M1.5 3.5h13v10h-13z'/><path fill='%23f00' d='M3 5h3v3H3z'/><path fill='%2300f' d='M7 5h3v3H7z'/><path fill='%23fc0' d='M5 9h3v3H5z'/></svg>">
+<link rel="icon" type="image/png" href="favicon.png">
 <script>
 /* ============================================================
    MY DRAWING LINKS - edit this list.
@@ -105,7 +105,9 @@ const LINKS = [
   { name: "Shake Art DELUXE", url: "https://studionokoi.itch.io/shake-art-deluxe", note: "Shaky drawings, saved as GIFs", icon: "https://img.itch.zone/aW1nLzc5NTE3MzkuZ2lm/32x32%23/456Ket.gif", cat: "Links" },
   { name: "StarScapes", url: "https://deep-fold.itch.io/starscapes", note: "Generate painty-looking landscapes", icon: "https://img.itch.zone/aW1nLzQ3OTE4MzIucG5n/32x32%23/mZ258L.png", cat: "Links" },
   { name: "voidsprite", url: "https://cntrpl.itch.io/voidsprite", note: "Free pixel art editor", icon: "https://img.itch.zone/aW1nLzIzOTUwOTgwLnBuZw==/32x32%23/bqtiBp.png", cat: "Links" },
-  { name: "Blippp", url: "https://gamesforcrows.itch.io/blippp", note: "Chase shapes, make pictures", icon: "https://img.itch.zone/aW1nLzY0MDUyNDMuZ2lm/32x32%23/JmoN1U.gif", cat: "Links" }
+  { name: "Blippp", url: "https://gamesforcrows.itch.io/blippp", note: "Chase shapes, make pictures", icon: "https://img.itch.zone/aW1nLzY0MDUyNDMuZ2lm/32x32%23/JmoN1U.gif", cat: "Links" },
+  { name: "Draw", url: "https://dariaivans.hotglue.me/?draw", note: "Paint with raspberries, thorns, dogs and cats", icon: "favicon.png", cat: "Odd brushes" },
+  { name: "CHAOS: The Software", url: "https://lshfn.github.io/chaos-web/", note: "The 1991 DOS program: fractals, attractors, cellular automata", icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%230000a8' d='M0 0h16v16H0z'/%3E%3Ccircle cx='9.5' cy='8' r='4' fill='%23fc5454'/%3E%3Ccircle cx='4' cy='8' r='2' fill='%23fcfc54'/%3E%3C/svg%3E", cat: "Games & worlds" }
 ];
 </script>
 <style>
@@ -183,6 +185,13 @@ button.cap:active{box-shadow:var(--in)}
 .grip{position:absolute;right:3px;bottom:3px;width:16px;height:16px;cursor:nwse-resize;touch-action:none;background:repeating-linear-gradient(135deg,transparent 0 3px,var(--light) 3px 4px,var(--shade) 4px 5px);clip-path:polygon(100% 0,100% 100%,0 100%)}
 .win.max .grip{display:none}
 
+#about{width:min(340px,calc(100vw - 24px));padding:3px;border:0;color:#000;background:var(--face);box-shadow:var(--out)}
+#about::backdrop{background:transparent}
+.about-body{display:flex;align-items:center;gap:16px;padding:20px 14px 14px}
+.about-body img{width:56px;height:56px;flex:none}
+.about-body p{margin:0;line-height:1.5;user-select:text;-webkit-user-select:text}
+#about>.btn{display:block;min-width:76px;margin:0 auto 12px}
+
 #palette{display:flex;gap:4px;padding:6px 4px}
 #current{position:relative;width:32px;height:32px;flex:none;box-shadow:var(--in);background:var(--mid)}
 #current i{position:absolute;width:14px;height:14px;box-shadow:var(--out);border:2px solid var(--face)}
@@ -197,7 +206,7 @@ button.cap:active{box-shadow:var(--in)}
 <body>
 <div id="app">
   <div class="bar">
-    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="#fff" stroke="#000" d="M1.5 3.5h13v10h-13z"/><path fill="red" d="M3 5h3v3H3z"/><path fill="#00f" d="M7 5h3v3H7z"/><path fill="#fc0" d="M5 9h3v3H5z"/></svg>
+    <img src="favicon.png" alt="">
     <b>untitled - Paint</b>
     <span class="cap" aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M1 8.5h6"/></svg></span>
     <span class="cap" aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M1 1.5h8v7H1zM1 2.5h8"/></svg></span>
@@ -215,6 +224,11 @@ button.cap:active{box-shadow:var(--in)}
   <div id="palette"><div id="current" aria-hidden="true"><i id="fg"></i><i id="bg"></i></div><div id="colors" role="group" aria-label="Colors"></div></div>
   <div id="status"><span id="hint" role="status"></span><span id="pos"></span></div>
 </div>
+<dialog id="about" aria-labelledby="about-title">
+  <div class="bar"><img src="favicon.png" alt=""><b id="about-title">About</b><button class="cap" aria-label="Close" data-close><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7"/></svg></button></div>
+  <div class="about-body"><img src="favicon.png" alt=""><p>All my favourite drawing tools (mostly browser-based) are collected here.</p></div>
+  <button class="btn" data-close autofocus>OK</button>
+</dialog>
 <script>
 const $ = s => document.querySelector(s);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
@@ -388,7 +402,7 @@ const MENUS = {
   ],
   Links: LINKS.map(l => [l.name + " (side window)", () => openSide(l)])
 };
-const shut = () => document.querySelectorAll(".menu").forEach(m => { m.children[1].hidden = true; m.children[0].setAttribute("aria-expanded", false); });
+const shut = () => document.querySelectorAll(".menu:has(.drop)").forEach(m => { m.children[1].hidden = true; m.children[0].setAttribute("aria-expanded", false); });
 for (const [name, items] of Object.entries(MENUS)) {
   const drop = el("div", { className: "drop", hidden: true }, ...items.map(([t, fn]) => el("button", { textContent: t, onclick: () => { shut(); fn(); } })));
   const top = el("button", { textContent: name });
@@ -398,6 +412,9 @@ for (const [name, items] of Object.entries(MENUS)) {
   top.onpointerenter = () => { if (document.querySelector(".drop:not([hidden])") && drop.hidden) show(); };
   $("#menu").append(el("div", { className: "menu" }, top, drop));
 }
+const about = $("#about");
+$("#menu").append(el("div", { className: "menu" }, el("button", { textContent: "About", onclick: () => { shut(); about.showModal(); } })));
+about.onclick = e => { if (e.target.closest("[data-close]")) about.close(); };
 addEventListener("pointerdown", e => { if (!e.target.closest(".menu")) shut(); });
 addEventListener("blur", shut);
 addEventListener("keydown", e => { if (e.key === "Escape") shut(); });
