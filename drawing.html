@@ -107,7 +107,15 @@ const LINKS = [
   { name: "voidsprite", url: "https://cntrpl.itch.io/voidsprite", note: "Free pixel art editor", icon: "https://img.itch.zone/aW1nLzIzOTUwOTgwLnBuZw==/32x32%23/bqtiBp.png", cat: "Links" },
   { name: "Blippp", url: "https://gamesforcrows.itch.io/blippp", note: "Chase shapes, make pictures", icon: "https://img.itch.zone/aW1nLzY0MDUyNDMuZ2lm/32x32%23/JmoN1U.gif", cat: "Links" },
   { name: "Draw", url: "https://dariaivans.hotglue.me/?draw", note: "Paint with raspberries, thorns, dogs and cats", icon: "butterfly.png", cat: "Odd brushes" },
-  { name: "CHAOS: The Software", url: "https://lshfn.github.io/chaos-web/", note: "The 1991 DOS program: fractals, attractors, cellular automata", icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%230000a8' d='M0 0h16v16H0z'/%3E%3Ccircle cx='9.5' cy='8' r='4' fill='%23fc5454'/%3E%3Ccircle cx='4' cy='8' r='2' fill='%23fcfc54'/%3E%3C/svg%3E", cat: "Games & worlds" }
+  { name: "CHAOS: The Software", url: "https://lshfn.github.io/chaos-web/", note: "The 1991 DOS program: fractals, attractors, cellular automata", icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%230000a8' d='M0 0h16v16H0z'/%3E%3Ccircle cx='9.5' cy='8' r='4' fill='%23fc5454'/%3E%3Ccircle cx='4' cy='8' r='2' fill='%23fcfc54'/%3E%3C/svg%3E", cat: "Games & worlds" },
+  { name: "paint.stx", url: "https://paint.stx.studio/", note: "Custom brushes made with hydra and p5.js", icon: "", letter: "S", cat: "Odd brushes" },
+  { name: "Dither Studies", url: "https://danieltemkin.com/DitherStudies/", note: "A contentless dithering system by Daniel Temkin", cat: "Pixel drawing" },
+  { name: "Raphaël Bastide", url: "https://raphaelbastide.com/", note: "Artist's site with net art, drawing and tools", icon: "https://raphaelbastide.com/img/favicon.png", cat: "Weird little tools" },
+  { name: "Monster Mash", url: "https://monstermash.zone/v2/", note: "Draw in 2D, inflate, and drag to animate in 3D", cat: "Links" },
+  { name: "DrawMeow", url: "https://drawmeow.com/", note: "Sketchpad for drawing together with other people", cat: "Links" },
+  { name: "OpenProcessing", url: "https://openprocessing.org/", note: "Creative coding community", cat: "Links" },
+  { name: "Alchemy", url: "https://al.chemy.org/", note: "An open drawing project to download", cat: "Links" },
+  { name: "Strike", url: "https://amorphous.itch.io/strike", note: "1-bit paint app", icon: "https://img.itch.zone/aW1nLzMzNDgwMTMucG5n/32x32%23/H3LCxN.png", cat: "Links" }
 ];
 </script>
 <style>
@@ -144,7 +152,7 @@ button.cap:active{box-shadow:var(--in)}
 
 #side{display:flex;flex-direction:column;gap:6px;padding:4px;--cols:6;--size:26px;width:calc(var(--cols)*var(--size) + 8px);min-height:0}
 #mode{grid-template-columns:1fr 1fr}
-@media(min-width:601px) and (max-height:880px){#side{--cols:8}}
+@media(min-width:601px) and (max-height:880px){#side{--cols:9}}
 @media(max-width:600px){#side{--cols:3;--size:30px}#mode{grid-template-columns:1fr}}
 #box{overflow-y:auto;min-height:64px;scrollbar-width:none}
 .grid{display:grid;grid-template-columns:repeat(var(--cols),var(--size));grid-auto-rows:var(--size)}
